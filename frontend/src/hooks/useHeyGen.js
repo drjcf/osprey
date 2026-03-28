@@ -9,7 +9,7 @@ const API_BASE = '/api';
  * Converts text to a binary string of raw PCM 24kHz 16-bit mono audio
  * via the backend TTS proxy, suitable for LiveAvatar repeatAudio().
  */
-async function textToPcmString(text) {
+async function textToPcmString(text, voice) {
   const user = auth.currentUser;
   if (!user) throw new Error('Not authenticated');
   const idToken = await user.getIdToken();
@@ -20,7 +20,7 @@ async function textToPcmString(text) {
       'Content-Type': 'application/json',
       Authorization: `Bearer ${idToken}`,
     },
-    body: JSON.stringify({ text }),
+    body: JSON.stringify({ text, voice }),
   });
 
   if (!res.ok) {
@@ -49,8 +49,14 @@ async function textToPcmString(text) {
 export default function useHeyGen(apiKey, caseData) {
   const sessionRef = useRef(null);
   const videoRef = useRef(null);
+  const voiceRef = useRef('male');
   const setAvatarReady = useSessionStore((s) => s.setAvatarReady);
   const setAvatarSpeaking = useSessionStore((s) => s.setAvatarSpeaking);
+
+  // Track patient gender for TTS voice selection
+  useEffect(() => {
+    voiceRef.current = caseData?.patient?.gender === 'female' ? 'female' : 'male';
+  }, [caseData]);
 
   const startAvatar = useCallback(async () => {
     if (!apiKey || !caseData) return;
@@ -122,7 +128,7 @@ export default function useHeyGen(apiKey, caseData) {
 
     try {
       console.log('[HeyGen] speak() called with:', text.substring(0, 50));
-      const pcmString = await textToPcmString(text);
+      const pcmString = await textToPcmString(text, voiceRef.current);
       console.log('[HeyGen] TTS returned PCM audio, length:', pcmString.length);
 
       // Try base64 encoding — the server may expect base64, not raw binary

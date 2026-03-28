@@ -103,14 +103,17 @@ app.post('/api/heygen/token', authMiddleware, async (req, res) => {
 app.post('/api/tts', authMiddleware, async (req, res) => {
   try {
     const deepgramApiKey = getSecret('osprey-deepgram-api-key');
-    const { text } = req.body;
+    const { text, voice } = req.body;
 
     if (!text) {
       return res.status(400).json({ error: 'Missing text' });
     }
 
+    // Select TTS voice: male=orpheus, female=asteria
+    const model = voice === 'female' ? 'aura-asteria-en' : 'aura-orpheus-en';
+
     const ttsRes = await fetch(
-      'https://api.deepgram.com/v1/speak?model=aura-orpheus-en&encoding=linear16&sample_rate=24000&container=none',
+      `https://api.deepgram.com/v1/speak?model=${model}&encoding=linear16&sample_rate=24000&container=none`,
       {
         method: 'POST',
         headers: {

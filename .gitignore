@@ -21,3 +21,12 @@ service-account*.json
 
 # Logs
 *.log
+.env
+*.env
+.poo
+*.json
+node_modules/
+venv/
+__pycache__/
+*.tar.gz
+*.zip
