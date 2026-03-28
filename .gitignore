@@ -30,3 +30,12 @@ venv/
 __pycache__/
 *.tar.gz
 *.zip
+.env
+*.env
+.poo
+*.json
+node_modules/
+venv/
+__pycache__/
+*.tar.gz
+*.zip
