@@ -1,0 +1,143 @@
+{
+  "caseId": "uti-martinez",
+  "version": "1.0",
+  "metadata": {
+    "title": "Ms. Martinez — Painful Urination",
+    "difficulty": "beginner",
+    "estimatedMinutes": 10,
+    "targetYear": "MS2",
+    "tags": ["urology", "infectious-disease", "history-taking", "pelvic-pain"]
+  },
+  "patient": {
+    "name": "Sofia Martinez",
+    "age": 23,
+    "gender": "female",
+    "occupation": "graduate student",
+    "healthLiteracy": "high",
+    "emotionalProfile": {
+      "baseline": "embarrassed, anxious, cooperative",
+      "painLevel": 5,
+      "anxietyLevel": 6,
+      "rapportResponse": "opens up about sexual history if student is nonjudgmental and normalizes questions"
+    },
+    "heygenAvatarId": "65f9e3c9-d48b-4118-b73a-4ae2e3cbb8f0"
+  },
+  "chiefComplaint": "It burns when I pee and I have to go all the time",
+  "hpi": {
+    "volunteered": "Started three days ago. Burns every time she urinates. Going to the bathroom every 30 minutes. Some lower belly pressure. No fever that she's noticed.",
+    "hidden": {
+      "hematuria": {
+        "fact": "Noticed pink-tinged urine yesterday morning but was too embarrassed to mention it.",
+        "releaseCondition": "Student asks specifically about blood in urine or urine color changes",
+        "releaseQuality": "Volunteers immediately if asked directly"
+      },
+      "sexualHistory": {
+        "fact": "New sexual partner in the last month. Not using condoms consistently. Worried this could be an STI, not just a UTI.",
+        "releaseCondition": "Student asks about sexual history or STI concerns in a nonjudgmental way",
+        "releaseQuality": "Only shares fully if rapport score >= 2"
+      },
+      "selfTreatment": {
+        "fact": "Has been drinking cranberry juice and took leftover antibiotics from a friend (amoxicillin, 3 pills) before coming in.",
+        "releaseCondition": "Student asks about home remedies or anything she has already tried"
+      }
+    }
+  },
+  "pmh": {
+    "conditions": ["one prior UTI at age 19, treated with Bactrim"],
+    "medications": ["oral contraceptive pill (combination)"],
+    "allergies": "sulfa drugs — causes rash",
+    "surgeries": "none"
+  },
+  "socialHistory": {
+    "smoking": "never",
+    "alcohol": "socially, 2-3 drinks on weekends",
+    "exercise": "runs 3x per week",
+    "other": "lives with a roommate, full-time grad student in biology"
+  },
+  "familyHistory": {
+    "facts": "Mother has history of recurrent UTIs. No kidney disease in family. Released if asked."
+  },
+  "physicalExam": {
+    "abdominal": {
+      "action": "palpation_abdominal",
+      "videoAsset": "exam/video/abdominal-palpation-suprapubic.mp4",
+      "audioAsset": "exam/audio/suprapubic-tenderness.mp3",
+      "assetRef": {
+        "video": "abdominal-palpation-suprapubic-video",
+        "audio": "abdominal-audio-suprapubic-tenderness"
+      },
+      "findingLabel": "Suprapubic tenderness",
+      "patientResponse": "Ow, yeah that's where it hurts.",
+      "teachingNote": "Suprapubic tenderness on palpation is a classic finding in lower UTI / cystitis."
+    },
+    "costovertebral": {
+      "action": "percussion_cvat",
+      "videoAsset": "exam/video/cvat-percussion.mp4",
+      "audioAsset": "exam/audio/cvat-negative.mp3",
+      "assetRef": {
+        "video": "cvat-percussion-video",
+        "audio": "cvat-audio-negative"
+      },
+      "findingLabel": "No costovertebral angle tenderness",
+      "patientResponse": "No, that doesn't hurt.",
+      "teachingNote": "Absence of CVA tenderness helps rule out pyelonephritis and localizes the infection to the lower urinary tract."
+    }
+  },
+  "diagnosis": {
+    "primary": "Uncomplicated Cystitis (Lower Urinary Tract Infection)",
+    "differential": ["Pyelonephritis", "Urethritis (STI — chlamydia/gonorrhea)", "Vaginitis", "Interstitial Cystitis"]
+  },
+  "competencyRubric": {
+    "domains": [
+      {
+        "id": "rapport",
+        "label": "Establishing Rapport",
+        "weight": 0.15,
+        "criteria": "Student introduces themselves, confirms patient identity, creates a comfortable environment for discussing sensitive symptoms"
+      },
+      {
+        "id": "chief_complaint",
+        "label": "Chief Complaint Elicitation",
+        "weight": 0.10,
+        "criteria": "Open-ended question used, patient allowed to describe symptoms without interruption"
+      },
+      {
+        "id": "hpi_details",
+        "label": "HPI — Urinary Symptoms",
+        "weight": 0.20,
+        "criteria": "Onset, frequency, dysuria, urgency, hematuria, flank pain, fever all addressed"
+      },
+      {
+        "id": "hidden_history",
+        "label": "Eliciting Hidden History",
+        "weight": 0.20,
+        "criteria": "Student elicits hematuria, sexual history, and/or self-treatment through sensitive and specific questioning"
+      },
+      {
+        "id": "sexual_history",
+        "label": "Sexual & Reproductive History",
+        "weight": 0.10,
+        "criteria": "Asks about sexual activity, partners, contraception, and STI risk in a nonjudgmental manner"
+      },
+      {
+        "id": "physical_exam",
+        "label": "Focused Physical Exam",
+        "weight": 0.15,
+        "criteria": "Performs abdominal palpation (suprapubic) and CVA percussion. Comments on findings."
+      },
+      {
+        "id": "closure",
+        "label": "Encounter Closure",
+        "weight": 0.10,
+        "criteria": "Summarizes findings, explains likely diagnosis and next steps (UA, culture), addresses patient concerns about STI"
+      }
+    ]
+  },
+  "commonErrors": [
+    "Fails to ask about hematuria",
+    "Skips sexual history or asks in a judgmental way",
+    "Does not check for CVA tenderness to rule out pyelonephritis",
+    "Misses that patient took someone else's antibiotics",
+    "Does not note sulfa allergy when discussing treatment"
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(fuser 8080/tcp 2>&1)",
+      "Bash(sudo fuser:*)",
+      "Bash(sudo ss:*)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" http://localhost:3001/api/health)",
+      "Bash(curl -s -w \"\\\\nHTTP %{http_code}\" http://localhost:3001/api/cases/chest-pain-johnson -H \"Authorization: Bearer test\")",
+      "Bash(curl -s -w \"\\\\nHTTP %{http_code}\" http://localhost:3002/api/health)",
+      "Bash(cd /home/john_tfc_bdh_com/osprey/backend && NODE_PATH=./node_modules FIREBASE_PROJECT_ID=cosknow node ../scripts/seed-cases.js)",
+      "mcp__context7__query-docs",
+      "Bash(npm view:*)",
+      "Bash(grep -n 'repeat\\\\|REPEAT' node_modules/@heygen/liveavatar-web-sdk/lib/*.js 2>/dev/null | head -20)",
+      "Bash(echo \"Run these commands to create the secrets in GCP Secret Manager:\" && echo \"\" && echo 'echo -n \"YOUR_ANTHROPIC_KEY\" | gcloud secrets create osprey-anthropic-api-key --data-file=- --project=cosknow' && echo 'echo -n \"1b8d17b3f3cd506fb858d73ec24840b33c3cb17e\" | gcloud secrets create osprey-deepgram-api-key --data-file=- --project=cosknow' && echo 'echo -n \"c308f09f-ff65-41ee-834d-608a7e046495\" | gcloud secrets create osprey-heygen-api-key --data-file=- --project=cosknow' && echo 'echo -n \"cosknow\" | gcloud secrets create osprey-firebase-project-id --data-file=- --project=cosknow')",
+      "WebFetch(domain:docs.liveavatar.com)",
+      "WebFetch(domain:github.com)",
+      "WebFetch(domain:raw.githubusercontent.com)",
+      "Bash(source /home/john_tfc_bdh_com/osprey/backend/.env 2>/dev/null; curl -s -X POST \"https://api.liveavatar.com/v1/sessions/token\" -H \"X-API-KEY: $HEYGEN_API_KEY\" -H \"Content-Type: application/json\" -H \"accept: application/json\" -d '{\"mode\":\"CUSTOM\",\"avatar_id\":\"default\",\"is_sandbox\":true}' 2>&1)",
+      "Bash(source /home/john_tfc_bdh_com/osprey/backend/.env 2>/dev/null; curl -s -X POST \"https://api.liveavatar.com/v1/sessions/token\" -H \"X-API-KEY: $HEYGEN_API_KEY\" -H \"Content-Type: application/json\" -H \"accept: application/json\" -d '{\"mode\":\"CUSTOM\",\"avatar_id\":\"0930fd59-c8ad-434d-ad53-b391a1768720\",\"is_sandbox\":true}' 2>&1)",
+      "Bash(source /home/john_tfc_bdh_com/osprey/backend/.env 2>/dev/null; curl -s -w \"\\\\nHTTP_STATUS: %{http_code}\\\\n\" -X POST \"https://api.deepgram.com/v1/speak?model=aura-asteria-en&encoding=linear16&sample_rate=24000&container=none\" -H \"Authorization: Token $DEEPGRAM_API_KEY\" -H \"Content-Type: application/json\" -d '{\"text\":\"Hello\"}' -o /dev/null 2>&1)",
+      "Bash(mkdir -p /home/john_tfc_bdh_com/osprey/frontend/public/exam/audio && cp /home/john_tfc_bdh_com/osprey/frontend/src/assets/exam/audio/* /home/john_tfc_bdh_com/osprey/frontend/public/exam/audio/ && ls -R /home/john_tfc_bdh_com/osprey/frontend/public/exam/)",
+      "Bash(cp /home/john_tfc_bdh_com/osprey/frontend/src/assets/exam/cardiac-auscultation.mp4 /home/john_tfc_bdh_com/osprey/frontend/public/exam/ && cp /home/john_tfc_bdh_com/osprey/frontend/src/assets/exam/pulmonary-auscultation.mp4 /home/john_tfc_bdh_com/osprey/frontend/public/exam/ && ls -R /home/john_tfc_bdh_com/osprey/frontend/public/exam/)",
+      "Bash(fuser -k 3001/tcp 2>/dev/null; echo \"done\")",
+      "Bash(find:*)",
+      "Bash(grep:*)",
+      "Bash(node:*)",
+      "Bash(cd:*)",
+      "Bash(npm run:*)",
+      "Bash(curl:*)",
+      "Bash(ss:*)",
+      "Bash(git add:*)",
+      "Bash(git commit:*)",
+      "Bash(git push:*)"
+    ]
+  }
+}

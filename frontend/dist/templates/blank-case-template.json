@@ -1,0 +1,107 @@
+{
+  "caseId": "",
+  "version": "1.0.0",
+  "metadata": {
+    "title": "",
+    "difficulty": "intermediate",
+    "estimatedMinutes": 12,
+    "targetYear": "MS2",
+    "tags": [],
+    "specialty": "",
+    "category": ""
+  },
+  "patient": {
+    "name": "",
+    "age": 50,
+    "gender": "male",
+    "occupation": "",
+    "healthLiteracy": "moderate",
+    "emotionalProfile": {
+      "baseline": "",
+      "painLevel": 5,
+      "anxietyLevel": 3,
+      "rapportResponse": ""
+    },
+    "heygenAvatarId": ""
+  },
+  "chiefComplaint": "",
+  "hpi": {
+    "volunteered": "",
+    "hidden": {
+      "exampleFact": {
+        "fact": "Describe the hidden information here",
+        "releaseCondition": "Student asks specifically about...",
+        "releaseQuality": "Volunteers fully only if rapport score >= 2"
+      }
+    }
+  },
+  "pmh": {
+    "conditions": [],
+    "medications": [],
+    "allergies": "NKDA",
+    "surgeries": ""
+  },
+  "socialHistory": {
+    "smoking": "",
+    "alcohol": "",
+    "exercise": ""
+  },
+  "familyHistory": {
+    "facts": ""
+  },
+  "physicalExam": {
+    "example": {
+      "action": "auscultation_cardiac",
+      "videoAsset": "exam/video/PLACEHOLDER-cardiac-auscultation.mp4",
+      "audioAsset": "exam/audio/PLACEHOLDER-cardiac.mp3",
+      "findingLabel": "",
+      "patientResponse": "",
+      "teachingNote": ""
+    }
+  },
+  "diagnosis": {
+    "primary": "",
+    "differential": []
+  },
+  "competencyRubric": {
+    "domains": [
+      {
+        "id": "rapport",
+        "label": "Establishing Rapport",
+        "weight": 0.15,
+        "criteria": "Student introduces themselves, confirms patient identity, expresses empathy"
+      },
+      {
+        "id": "chief_complaint",
+        "label": "Chief Complaint Elicitation",
+        "weight": 0.15,
+        "criteria": "Open-ended question used, patient allowed to answer without interruption"
+      },
+      {
+        "id": "hpi",
+        "label": "History of Present Illness",
+        "weight": 0.20,
+        "criteria": "Thorough HPI with OPQRST elements addressed"
+      },
+      {
+        "id": "hidden_history",
+        "label": "Eliciting Hidden History",
+        "weight": 0.20,
+        "criteria": "Student elicits key hidden facts through targeted questioning"
+      },
+      {
+        "id": "physical_exam",
+        "label": "Focused Physical Exam",
+        "weight": 0.15,
+        "criteria": "Performs clinically indicated exam maneuvers"
+      },
+      {
+        "id": "closure",
+        "label": "Encounter Closure",
+        "weight": 0.15,
+        "criteria": "Summarizes findings, explains next steps, addresses patient concerns"
+      }
+    ]
+  },
+  "commonErrors": []
+}
