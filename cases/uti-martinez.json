@@ -70,6 +70,13 @@
       "patientResponse": "Ow, yeah that's where it hurts.",
       "teachingNote": "Suprapubic tenderness on palpation is a classic finding in lower UTI / cystitis."
     },
+    "urineDipstick": {
+      "action": "lab_urine_dipstick",
+      "imageAsset": "assets/general/images/dipstick.jpg",
+      "findingLabel": "Urine dipstick positive",
+      "patientResponse": "Sure, I can give a urine sample.",
+      "teachingNote": "Urine dipstick showing leukocyte esterase and nitrites is highly suggestive of a urinary tract infection. Trace blood may also be present in cystitis."
+    },
     "costovertebral": {
       "action": "percussion_cvat",
       "videoAsset": "exam/video/cvat-percussion.mp4",

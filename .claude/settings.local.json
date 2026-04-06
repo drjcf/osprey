@@ -30,7 +30,16 @@
       "Bash(ss:*)",
       "Bash(git add:*)",
       "Bash(git commit:*)",
-      "Bash(git push:*)"
+      "Bash(git push:*)",
+      "Bash(npm install:*)",
+      "Bash(ls /home/thedudester/cosknow/osprey/backend/.env*)",
+      "Bash(ls /home/thedudester/cosknow/osprey/.env*)",
+      "Bash(echo $GOOGLE_APPLICATION_CREDENTIALS)",
+      "Read(//home/thedudester/.config/gcloud/**)",
+      "Read(//etc/**)",
+      "Read(//mnt/c/Users/**)",
+      "Read(//home/thedudester/cosknow/**)",
+      "Bash(gcloud auth:*)"
     ]
   }
 }

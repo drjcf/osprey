@@ -21,8 +21,9 @@ const assetRefSchema = Joi.object({
 
 const examSchema = Joi.object({
   action: Joi.string().required(),
-  videoAsset: Joi.string().required(),
-  audioAsset: Joi.string().required(),
+  videoAsset: Joi.string().optional(),
+  audioAsset: Joi.string().optional(),
+  imageAsset: Joi.string().optional(),
   assetRef: assetRefSchema.optional(),
   findingLabel: Joi.string().required(),
   patientResponse: Joi.string().required(),
@@ -103,6 +104,7 @@ const caseSchema = Joi.object({
     smoking: Joi.string().required(),
     alcohol: Joi.string().required(),
     exercise: Joi.string().required(),
+    other: Joi.string().optional(),
   }).required(),
 
   familyHistory: Joi.object({

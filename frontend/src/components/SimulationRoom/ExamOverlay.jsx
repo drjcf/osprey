@@ -19,16 +19,25 @@ export default function ExamOverlay({ currentExam, onVideoEnded, onDismiss }) {
 
   return (
     <div className="absolute inset-0 z-20 flex bg-black/90 rounded-lg overflow-hidden">
-      {/* Video Zone — 70% */}
+      {/* Media Zone — 70% */}
       <div className="w-[70%] flex items-center justify-center bg-black p-4">
-        <video
-          ref={videoRef}
-          src={`/${currentExam.videoAsset}`}
-          className="max-w-full max-h-full rounded"
-          autoPlay
-          playsInline
-          onEnded={onVideoEnded}
-        />
+        {currentExam.imageAsset ? (
+          <img
+            src={`/${currentExam.imageAsset}`}
+            alt={currentExam.findingLabel}
+            className="max-w-full max-h-full rounded object-contain"
+            onLoad={onVideoEnded}
+          />
+        ) : (
+          <video
+            ref={videoRef}
+            src={`/${currentExam.videoAsset}`}
+            className="max-w-full max-h-full rounded"
+            autoPlay
+            playsInline
+            onEnded={onVideoEnded}
+          />
+        )}
       </div>
 
       {/* Findings Panel — 30% */}

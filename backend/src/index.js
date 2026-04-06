@@ -64,7 +64,7 @@ app.get('/api/config', authMiddleware, async (req, res) => {
 app.post('/api/heygen/token', authMiddleware, async (req, res) => {
   try {
     const heygenApiKey = getSecret('osprey-heygen-api-key');
-    const { avatarId, voiceId, language } = req.body;
+    const { avatarId } = req.body;
 
     const tokenRes = await fetch('https://api.liveavatar.com/v1/sessions/token', {
       method: 'POST',

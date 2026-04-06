@@ -7,9 +7,9 @@ const API_BASE = '/api';
 
 /**
  * Converts text to a binary string of raw PCM 24kHz 16-bit mono audio
- * via the backend TTS proxy, suitable for LiveAvatar repeatAudio().
+ * via the backend TTS proxy, suitable for LiveAvatar agent.speak.
  */
-async function textToPcmString(text, voice) {
+async function textToPcmBase64(text, voice) {
   const user = auth.currentUser;
   if (!user) throw new Error('Not authenticated');
   const idToken = await user.getIdToken();
@@ -30,20 +30,21 @@ async function textToPcmString(text, voice) {
   const arrayBuffer = await res.arrayBuffer();
   const bytes = new Uint8Array(arrayBuffer);
 
-  // Convert to binary string (each char = one byte) as expected by repeatAudio
+  // Convert to base64 for WebSocket agent.speak
   let binaryStr = '';
   for (let i = 0; i < bytes.length; i++) {
     binaryStr += String.fromCharCode(bytes[i]);
   }
-  return binaryStr;
+  return btoa(binaryStr);
 }
 
 /**
- * Custom hook for HeyGen LiveAvatar SDK.
+ * Custom hook for HeyGen LiveAvatar SDK (LITE mode).
  * Manages avatar lifecycle: create, speak, stop.
+ * Uses Deepgram TTS for audio, sent to LiveAvatar for lip-synced playback.
  *
  * @param {string} apiKey - HeyGen API key (presence triggers avatar init)
- * @param {Object} caseData - Case document (for avatarId)
+ * @param {Object} caseData - Case document (for avatarId and gender)
  * @returns {{ startAvatar: Function, speak: Function, stopAvatar: Function, videoRef: React.RefObject }}
  */
 export default function useHeyGen(apiKey, caseData) {
@@ -120,7 +121,8 @@ export default function useHeyGen(apiKey, caseData) {
   }, [apiKey, caseData, setAvatarReady, setAvatarSpeaking]);
 
   /**
-   * Sends text to the avatar for lip-synced speech.
+   * Sends TTS audio to the avatar for lip-synced speech via WebSocket.
+   * Audio is PCM 16-bit 24kHz from Deepgram, voice selected by patient gender.
    * @param {string} text - Patient response text
    */
   const speak = useCallback(async (text) => {
@@ -128,15 +130,9 @@ export default function useHeyGen(apiKey, caseData) {
 
     try {
       console.log('[HeyGen] speak() called with:', text.substring(0, 50));
-      const pcmString = await textToPcmString(text, voiceRef.current);
-      console.log('[HeyGen] TTS returned PCM audio, length:', pcmString.length);
+      const base64Audio = await textToPcmBase64(text, voiceRef.current);
+      console.log('[HeyGen] TTS returned base64 audio, length:', base64Audio.length);
 
-      // Try base64 encoding — the server may expect base64, not raw binary
-      const base64Audio = btoa(pcmString);
-      console.log('[HeyGen] Base64 audio length:', base64Audio.length);
-
-      // Send directly via WebSocket since repeatAudio sends raw binary
-      // which may not serialize correctly in JSON
       const ws = sessionRef.current._sessionEventSocket;
       if (ws && ws.readyState === WebSocket.OPEN) {
         ws.send(JSON.stringify({
@@ -150,8 +146,7 @@ export default function useHeyGen(apiKey, caseData) {
         }));
         console.log('[HeyGen] Audio sent via WebSocket');
       } else {
-        console.warn('[HeyGen] WebSocket not open');
-        sessionRef.current.repeatAudio(pcmString);
+        console.warn('[HeyGen] WebSocket not open, state:', ws?.readyState);
       }
       console.log('[HeyGen] speak complete');
     } catch (err) {
