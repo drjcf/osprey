@@ -12,6 +12,6 @@ npm ci
 npm run build
 
 echo "==> Deploying to Firebase Hosting..."
-npx firebase deploy --only hosting --project "${PROJECT_ID}"
+firebase deploy --only hosting --project "${PROJECT_ID}"
 
 echo "==> Deploy complete."
