@@ -1,0 +1,72 @@
+{
+  "$schema": "./manifest.schema.json",
+  "version": "1.0",
+  "description": "OSPREY Clinical Simulation Asset Library",
+  "assets": {
+    "cardiac-auscultation-s3-gallop-video": {
+      "type": "video",
+      "bodySystem": "cardiac",
+      "examType": "auscultation",
+      "finding": "S3 Gallop",
+      "variant": "pathological",
+      "path": "cardiac/video/auscultation-s3-gallop.mp4",
+      "mimeType": "video/mp4",
+      "description": "Cardiac auscultation demonstrating S3 gallop rhythm indicating ventricular dysfunction or volume overload",
+      "tags": ["auscultation", "heart-sounds", "s3", "gallop", "ventricular-dysfunction"]
+    },
+    "cardiac-audio-s3-gallop": {
+      "type": "audio",
+      "bodySystem": "cardiac",
+      "examType": "auscultation",
+      "finding": "S3 Gallop",
+      "variant": "pathological",
+      "path": "cardiac/audio/s3-gallop.mp3",
+      "mimeType": "audio/mpeg",
+      "description": "Isolated S3 gallop heart sound for auscultation training",
+      "tags": ["auscultation", "heart-sounds", "s3", "gallop"]
+    },
+    "pulmonary-auscultation-crackles-video": {
+      "type": "video",
+      "bodySystem": "pulmonary",
+      "examType": "auscultation",
+      "finding": "Fine bibasilar crackles",
+      "variant": "pathological",
+      "path": "pulmonary/video/auscultation-crackles.mp4",
+      "mimeType": "video/mp4",
+      "description": "Pulmonary auscultation demonstrating fine bibasilar crackles suggesting pulmonary edema",
+      "tags": ["auscultation", "breath-sounds", "crackles", "pulmonary-edema"]
+    },
+    "pulmonary-audio-bibasilar-crackles": {
+      "type": "audio",
+      "bodySystem": "pulmonary",
+      "examType": "auscultation",
+      "finding": "Fine bibasilar crackles",
+      "variant": "pathological",
+      "path": "pulmonary/audio/bibasilar-crackles.mp3",
+      "mimeType": "audio/mpeg",
+      "description": "Isolated bibasilar crackles breath sound for auscultation training",
+      "tags": ["auscultation", "breath-sounds", "crackles"]
+    }
+  },
+  "bodySystems": [
+    "cardiac",
+    "pulmonary",
+    "abdominal",
+    "neurological",
+    "musculoskeletal",
+    "dermatological",
+    "vitals",
+    "general"
+  ],
+  "assetTypes": ["video", "audio", "image"],
+  "examTypes": [
+    "auscultation",
+    "palpation",
+    "percussion",
+    "inspection",
+    "vitals",
+    "imaging",
+    "other"
+  ],
+  "variants": ["normal", "pathological"]
+}

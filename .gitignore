@@ -1,0 +1,40 @@
+# Credentials - NEVER COMMIT
+cosknow-credentials.json
+*.json.key
+service-account*.json
+*-credentials.json
+
+# Dependencies
+node_modules/
+backend/node_modules/
+frontend/node_modules/
+
+# Build output
+dist/
+frontend/dist/
+backend/dist/
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Firebase
+.firebase/
+firebase-debug.log
+
+# Media
+*.mp3
+*.mp4
+*.mov
+
+# Archives
+*.tar.gz
+*.zip
+
+# Misc
+.DS_Store
+*.pem
+npm-debug.log*
+yarn-error.log*
+*.tsbuildinfo

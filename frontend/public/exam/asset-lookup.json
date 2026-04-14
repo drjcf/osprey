@@ -1,0 +1,30 @@
+{
+  "cardiac-auscultation-s3-gallop-video": {
+    "type": "video",
+    "bodySystem": "cardiac",
+    "finding": "S3 Gallop",
+    "servePath": "exam/video/auscultation-s3-gallop.mp4",
+    "mimeType": "video/mp4"
+  },
+  "cardiac-audio-s3-gallop": {
+    "type": "audio",
+    "bodySystem": "cardiac",
+    "finding": "S3 Gallop",
+    "servePath": "exam/audio/s3-gallop.mp3",
+    "mimeType": "audio/mpeg"
+  },
+  "pulmonary-auscultation-crackles-video": {
+    "type": "video",
+    "bodySystem": "pulmonary",
+    "finding": "Fine bibasilar crackles",
+    "servePath": "exam/video/auscultation-crackles.mp4",
+    "mimeType": "video/mp4"
+  },
+  "pulmonary-audio-bibasilar-crackles": {
+    "type": "audio",
+    "bodySystem": "pulmonary",
+    "finding": "Fine bibasilar crackles",
+    "servePath": "exam/audio/bibasilar-crackles.mp3",
+    "mimeType": "audio/mpeg"
+  }
+}
