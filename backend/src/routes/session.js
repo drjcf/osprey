@@ -24,7 +24,7 @@ router.post('/', async (req, res) => {
 
     // Validate previous session for retry/followup
     if ((mode === 'retry' || mode === 'followup') && previousSessionId) {
-      const prevDoc = await db.collection('sessions').doc(previousSessionId).get();
+      const prevDoc = await db.collection('osprey_sessions').doc(previousSessionId).get();
       if (!prevDoc.exists) {
         return res.status(404).json({ error: 'Previous session not found' });
       }
@@ -45,7 +45,7 @@ router.post('/', async (req, res) => {
       }
     }
 
-    const sessionRef = db.collection('sessions').doc();
+    const sessionRef = db.collection('osprey_sessions').doc();
     const sessionData = {
       sessionId: sessionRef.id,
       userId,
@@ -83,7 +83,7 @@ router.post('/', async (req, res) => {
  */
 router.get('/:id', async (req, res) => {
   try {
-    const doc = await admin.firestore().collection('sessions').doc(req.params.id).get();
+    const doc = await admin.firestore().collection('osprey_sessions').doc(req.params.id).get();
     if (!doc.exists) {
       return res.status(404).json({ error: 'Session not found' });
     }
@@ -106,7 +106,7 @@ router.get('/:id', async (req, res) => {
 router.get('/:id/history', async (req, res) => {
   try {
     // First get the referenced session to find caseId
-    const doc = await admin.firestore().collection('sessions').doc(req.params.id).get();
+    const doc = await admin.firestore().collection('osprey_sessions').doc(req.params.id).get();
     if (!doc.exists) {
       return res.status(404).json({ error: 'Session not found' });
     }
@@ -117,7 +117,7 @@ router.get('/:id/history', async (req, res) => {
 
     // Query all sessions for this user + case
     const snapshot = await admin.firestore()
-      .collection('sessions')
+      .collection('osprey_sessions')
       .where('userId', '==', req.user.uid)
       .where('caseId', '==', data.caseId)
       .where('status', '==', 'completed')
@@ -153,7 +153,7 @@ router.patch('/:id', async (req, res) => {
   const { transcript, examActionsPerformed, rapportScore, status } = req.body;
 
   try {
-    const sessionRef = admin.firestore().collection('sessions').doc(req.params.id);
+    const sessionRef = admin.firestore().collection('osprey_sessions').doc(req.params.id);
     const doc = await sessionRef.get();
 
     if (!doc.exists) {

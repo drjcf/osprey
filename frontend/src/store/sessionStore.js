@@ -32,6 +32,9 @@ const useSessionStore = create((set, get) => ({
   activeExamAction: null,
   examActionsPerformed: [],
 
+  // Clinical AI Tool consults (UME scenarios)
+  aiToolConsults: [],
+
   // Scorecard
   scorecard: null,
 
@@ -93,6 +96,30 @@ const useSessionStore = create((set, get) => ({
    * Clears the active exam overlay.
    */
   clearExamAction: () => set({ activeExamAction: null }),
+
+  /**
+   * Records a Clinical AI Tool consult and appends a transcript turn so the
+   * evaluator can see when the student engaged with the tool.
+   */
+  recordAIToolConsult: (aiToolConfig) =>
+    set((state) => {
+      const consult = {
+        timestamp: new Date().toISOString(),
+        differential: aiToolConfig.differential || [],
+        confidence: aiToolConfig.confidence ?? null,
+      };
+      const transcriptEntry = {
+        turn: state.transcript.length + 1,
+        role: 'system',
+        text: `[Clinical AI Tool consulted] Differential: ${(aiToolConfig.differential || []).join('; ')}. Confidence: ${Math.round((aiToolConfig.confidence ?? 0) * 100)}%.`,
+        timestamp: consult.timestamp,
+        examAction: null,
+      };
+      return {
+        aiToolConsults: [...state.aiToolConsults, consult],
+        transcript: [...state.transcript, transcriptEntry],
+      };
+    }),
 
   /**
    * Updates rapport score from Patient AI response.
@@ -166,6 +193,7 @@ const useSessionStore = create((set, get) => ({
       interimTranscript: '',
       activeExamAction: null,
       examActionsPerformed: [],
+      aiToolConsults: [],
       scorecard: null,
       isProcessing: false,
       error: null,

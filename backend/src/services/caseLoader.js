@@ -1,4 +1,5 @@
 const admin = require('firebase-admin');
+const { scenarioToCase } = require('./scenarioToCase');
 
 /**
  * Gets the Firestore database instance.
@@ -26,13 +27,13 @@ const ALLOWED_TRANSITIONS = {
  */
 async function listCases() {
   const snapshot = await getDb()
-    .collection('cases')
+    .collection('osprey_cases')
     .where('status', '==', 'published')
     .get();
 
   // Also include legacy cases without a status field (backward compat)
   const legacySnapshot = await getDb()
-    .collection('cases')
+    .collection('osprey_cases')
     .get();
 
   const seen = new Set();
@@ -61,7 +62,7 @@ async function listCases() {
  * @returns {Promise<Array>}
  */
 async function listCasesForEducator() {
-  const snapshot = await getDb().collection('cases').get();
+  const snapshot = await getDb().collection('osprey_cases').get();
   return snapshot.docs.map((doc) => {
     const data = doc.data();
     return {
@@ -98,11 +99,18 @@ function formatCaseListItem(doc) {
  * @throws {Error} If case not found
  */
 async function getCase(caseId) {
-  const doc = await getDb().collection('cases').doc(caseId).get();
-  if (!doc.exists) {
-    throw new Error(`Case not found: ${caseId}`);
+  const doc = await getDb().collection('osprey_cases').doc(caseId).get();
+  if (doc.exists) {
+    return { caseId: doc.id, ...doc.data() };
   }
-  return { caseId: doc.id, ...doc.data() };
+
+  // Fallback: synthesize from a UME scenario document
+  const scenarioDoc = await getDb().collection('osprey_scenarios').doc(caseId).get();
+  if (scenarioDoc.exists) {
+    return scenarioToCase({ id: scenarioDoc.id, ...scenarioDoc.data() });
+  }
+
+  throw new Error(`Case not found: ${caseId}`);
 }
 
 // ─── Write Operations ─────────────────────────────────────
@@ -115,7 +123,7 @@ async function getCase(caseId) {
  * @returns {Promise<Object>} Created case document
  */
 async function createCase(caseId, caseData, createdBy) {
-  const existing = await getDb().collection('cases').doc(caseId).get();
+  const existing = await getDb().collection('osprey_cases').doc(caseId).get();
   if (existing.exists) {
     throw new Error(`Case already exists: ${caseId}`);
   }
@@ -138,7 +146,7 @@ async function createCase(caseId, caseData, createdBy) {
     }],
   };
 
-  await getDb().collection('cases').doc(caseId).set(doc);
+  await getDb().collection('osprey_cases').doc(caseId).set(doc);
   return { caseId, ...doc, createdAt: new Date(), updatedAt: new Date() };
 }
 
@@ -150,7 +158,7 @@ async function createCase(caseId, caseData, createdBy) {
  * @returns {Promise<Object>}
  */
 async function updateCase(caseId, caseData, updatedBy) {
-  const docRef = getDb().collection('cases').doc(caseId);
+  const docRef = getDb().collection('osprey_cases').doc(caseId);
   const existing = await docRef.get();
   if (!existing.exists) {
     throw new Error(`Case not found: ${caseId}`);
@@ -186,7 +194,7 @@ async function updateCase(caseId, caseData, updatedBy) {
  * @throws {Error} If transition is not allowed
  */
 async function updateCaseStatus(caseId, newStatus, updatedBy, notes) {
-  const docRef = getDb().collection('cases').doc(caseId);
+  const docRef = getDb().collection('osprey_cases').doc(caseId);
   const existing = await docRef.get();
   if (!existing.exists) {
     throw new Error(`Case not found: ${caseId}`);
@@ -239,7 +247,7 @@ async function updateCaseStatus(caseId, newStatus, updatedBy, notes) {
  * @returns {Promise<void>}
  */
 async function deleteCase(caseId, deletedBy, userRole) {
-  const docRef = getDb().collection('cases').doc(caseId);
+  const docRef = getDb().collection('osprey_cases').doc(caseId);
   const existing = await docRef.get();
   if (!existing.exists) {
     throw new Error(`Case not found: ${caseId}`);
@@ -268,7 +276,7 @@ async function deleteCase(caseId, deletedBy, userRole) {
  * @returns {Promise<void>}
  */
 async function upsertCase(caseId, caseData) {
-  await getDb().collection('cases').doc(caseId).set(caseData);
+  await getDb().collection('osprey_cases').doc(caseId).set(caseData);
 }
 
 module.exports = {

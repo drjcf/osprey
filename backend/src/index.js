@@ -10,6 +10,7 @@ const casesRoutes = require('./routes/cases');
 const sessionRoutes = require('./routes/session');
 const adminRoutes = require('./routes/admin');
 const assetRoutes = require('./routes/assets');
+const scenarioRoutes = require('./routes/scenarios');
 
 const app = express();
 const PORT = process.env.PORT || 3001;
@@ -151,6 +152,7 @@ app.use('/api/cases', authMiddleware, casesRoutes);
 app.use('/api/session', authMiddleware, sessionRoutes);
 app.use('/api/admin', authMiddleware, adminRoutes);
 app.use('/api/assets', authMiddleware, assetRoutes);
+app.use('/api/scenarios', authMiddleware, scenarioRoutes);
 
 /**
  * Startup sequence:

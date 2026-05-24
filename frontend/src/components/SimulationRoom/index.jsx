@@ -6,6 +6,7 @@ import AvatarPanel from './AvatarPanel';
 import ExamOverlay from './ExamOverlay';
 import TranscriptPanel from './TranscriptPanel';
 import ControlBar from './ControlBar';
+import ClinicalAIToolPanel from './ClinicalAIToolPanel';
 
 /**
  * SimulationRoom — Main encounter UI composing all panels.
@@ -25,6 +26,7 @@ export default function SimulationRoom() {
   const clearError = useSessionStore((s) => s.clearError);
   const mode = useSessionStore((s) => s.mode);
   const attemptNumber = useSessionStore((s) => s.attemptNumber);
+  const recordAIToolConsult = useSessionStore((s) => s.recordAIToolConsult);
 
   const {
     initSession,
@@ -125,6 +127,10 @@ export default function SimulationRoom() {
         {/* Avatar + Exam Overlay — 65% */}
         <div className="w-[65%] relative">
           <AvatarPanel videoRef={videoRef} />
+          <ClinicalAIToolPanel
+            aiToolConfig={caseData?.aiToolConfig}
+            onConsult={recordAIToolConsult}
+          />
           <ExamOverlay
             currentExam={examOverlay.currentExam}
             onVideoEnded={examOverlay.onVideoEnded}

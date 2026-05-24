@@ -41,14 +41,22 @@ export default function CaseSelector() {
           <h1 className="text-2xl font-bold text-white">OSPREY</h1>
           <p className="text-gray-400 text-sm mt-1">Clinical Simulation Platform</p>
         </div>
-        {isEducator && (
+        <div className="flex items-center gap-2">
           <button
-            onClick={() => navigate('/dev')}
+            onClick={() => navigate('/scenarios')}
             className="px-4 py-2 text-sm text-gray-300 hover:text-white border border-gray-600 hover:border-gray-400 rounded-lg transition-colors"
           >
-            Case Developer
+            UME Scenarios
           </button>
-        )}
+          {isEducator && (
+            <button
+              onClick={() => navigate('/dev')}
+              className="px-4 py-2 text-sm text-gray-300 hover:text-white border border-gray-600 hover:border-gray-400 rounded-lg transition-colors"
+            >
+              Case Developer
+            </button>
+          )}
+        </div>
       </div>
 
       <div className="max-w-4xl mx-auto px-6 py-8">

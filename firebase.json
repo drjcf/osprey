@@ -1,6 +1,6 @@
 {
   "hosting": {
-    "site": "ospreyai",
+    "site": "edai-medschool-osprey",
     "public": "frontend/dist",
     "ignore": ["firebase.json", "**/.*", "**/node_modules/**"],
     "rewrites": [

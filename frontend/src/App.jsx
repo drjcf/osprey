@@ -13,6 +13,9 @@ import TemplateUpload from './components/CaseDev/TemplateUpload';
 import AIGuidedBuilder from './components/CaseDev/AIGuidedBuilder';
 import AssetLibrary from './components/CaseDev/AssetLibrary';
 import CasePreview from './components/CaseDev/CasePreview';
+import ScenarioList from './components/ScenarioAuthor/ScenarioList';
+import ScenarioAuthor from './components/ScenarioAuthor';
+import StudentScenarioSelect from './components/StudentScenarioSelect';
 
 /**
  * App — Root component with hash router for Firebase Hosting compatibility.
@@ -25,6 +28,7 @@ export default function App() {
         <Routes>
           {/* Student routes */}
           <Route path="/" element={<CaseSelector />} />
+          <Route path="/scenarios" element={<StudentScenarioSelect />} />
           <Route path="/session/:caseId" element={<SimulationRoom />} />
           <Route path="/scorecard/:sessionId" element={<Scorecard />} />
 
@@ -37,6 +41,11 @@ export default function App() {
           <Route path="/dev/edit/:caseId" element={<EducatorGate><CaseFormEditor /></EducatorGate>} />
           <Route path="/dev/preview/:caseId" element={<EducatorGate><CasePreview /></EducatorGate>} />
           <Route path="/dev/assets" element={<EducatorGate><AssetLibrary /></EducatorGate>} />
+
+          {/* UME Scenario authoring */}
+          <Route path="/dev/scenarios" element={<EducatorGate><ScenarioList /></EducatorGate>} />
+          <Route path="/dev/scenario/new" element={<EducatorGate><ScenarioAuthor /></EducatorGate>} />
+          <Route path="/dev/scenario/:scenarioId/edit" element={<EducatorGate><ScenarioAuthor /></EducatorGate>} />
         </Routes>
       </HashRouter>
       <Toaster

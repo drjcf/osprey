@@ -21,7 +21,7 @@ export default function useSession(caseId, { mode: sessionMode = 'initial', prev
   const store = useSessionStore();
   const {
     sessionId, caseData, status, transcript, conversationHistory,
-    rapportScore, examActionsPerformed, isProcessing,
+    rapportScore, examActionsPerformed, aiToolConsults, isProcessing,
     startSession, addTranscriptEntry, setRapportScore,
     setExamAction, setProcessing, endSession, setScorecard, setError,
   } = store;
@@ -200,6 +200,7 @@ export default function useSession(caseId, { mode: sessionMode = 'initial', prev
         examActionsPerformed,
         mode: sessionMode,
         previousSessionId,
+        aiToolConsults,
       });
       setScorecard(scorecard);
       navigate(`/scorecard/${sessionId}`);
@@ -210,7 +211,7 @@ export default function useSession(caseId, { mode: sessionMode = 'initial', prev
       setProcessing(false);
     }
   }, [
-    sessionId, caseId, transcript, examActionsPerformed,
+    sessionId, caseId, transcript, examActionsPerformed, aiToolConsults,
     endSession, stopListening, stopAvatar, setProcessing, setScorecard, setError, navigate,
   ]);
 

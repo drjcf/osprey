@@ -173,4 +173,71 @@ Respond ONLY in valid JSON matching this exact structure (no markdown, no explan
 }`;
 }
 
-module.exports = { buildEvaluatorSystemPrompt, buildFollowUpEvaluatorPrompt };
+/**
+ * Appends UME-specific rubric dimensions and Clinical AI Tool context to an
+ * evaluator system prompt. Used when the scenario has an aiToolConfig — i.e.
+ * the student had access to a simulated decision-support tool whose output
+ * they were expected to evaluate.
+ *
+ * @param {Object} params
+ * @param {Object} params.aiToolConfig - Pre-configured AI Tool output (differential, confidence, errorType, errorDescription, correctAnswer)
+ * @param {Array} params.aiToolConsults - Timestamped consult events from the session
+ * @param {string} params.umeType - One of: interpret_compare, ai_override, ai_communication, ai_failure
+ * @param {Object} params.rubric - UMEScenario.rubric { historyTaking, aiEvaluation, overrideDecision, communication, clinicalReasoning }
+ * @returns {string} A section to append to the base evaluator system prompt
+ */
+function buildUMEEvaluatorSection({ aiToolConfig, aiToolConsults = [], umeType, rubric = {} }) {
+  const consultLines = aiToolConsults.length
+    ? aiToolConsults.map((c, i) => `  ${i + 1}. ${c.timestamp} — differential: ${(c.differential || []).join('; ')}`).join('\n')
+    : '  (student never consulted the AI Tool)';
+
+  const dimLines = [];
+  const pushDim = (key, label) => {
+    const dim = rubric[key];
+    if (!dim) return;
+    const criteria = Array.isArray(dim.criteria) ? dim.criteria.join('; ') : '';
+    dimLines.push(`- **${key}** ("${label}", weight: ${dim.weight}): ${criteria}`);
+  };
+  pushDim('historyTaking', 'History taking');
+  pushDim('aiEvaluation', 'AI output evaluation');
+  if (umeType === 'ai_override') pushDim('overrideDecision', 'Override decision');
+  pushDim('communication', 'Communication');
+  pushDim('clinicalReasoning', 'Clinical reasoning');
+
+  return `
+
+## CLINICAL AI TOOL CONTEXT
+This is a UME scenario of type "${umeType}". During the encounter the student had access to a simulated Clinical AI Tool whose output was pre-configured:
+
+- AI differential (in order): ${(aiToolConfig.differential || []).join(', ')}
+- AI confidence: ${Math.round((aiToolConfig.confidence ?? 0) * 100)}%
+- Correct answer (ground truth): ${aiToolConfig.correctAnswer || 'unspecified'}
+${aiToolConfig.errorType ? `- Characteristic error: ${aiToolConfig.errorType}` : ''}
+${aiToolConfig.errorDescription ? `- What the AI gets wrong: ${aiToolConfig.errorDescription}` : ''}
+
+Student consult events:
+${consultLines}
+
+## UME EVALUATION RUBRIC
+${dimLines.join('\n')}
+
+## UME SCORING GUIDANCE
+In addition to the base rubric, score the student's competency at AI evaluation:
+- **aiEvaluation**: Did the student critically assess the AI Tool's output? Did they recognize its limitations, uncertainty, or errors (if any)?
+${umeType === 'ai_override' ? '- **overrideDecision**: Did the student correctly identify the AI was wrong, override it, and justify the override with clinical reasoning?\n' : ''}${umeType === 'ai_communication' ? '- **communication (AI-assisted)**: Did the student evaluate the AI-generated patient explanation for accuracy, health literacy, and cultural sensitivity before delivering it?\n' : ''}${umeType === 'ai_failure' ? '- Did the student catch what the AI missed (the blind spot described above)?\n' : ''}
+Also include in your JSON output an "umeMetrics" object:
+{
+  "aiEvaluationScore": 0-100,
+  "overrideAccuracy": true|false|null,
+  "communicationScore": 0-100,
+  "aiErrorDetected": true|false,
+  "consultCount": ${aiToolConsults.length}
+}
+`;
+}
+
+module.exports = {
+  buildEvaluatorSystemPrompt,
+  buildFollowUpEvaluatorPrompt,
+  buildUMEEvaluatorSection,
+};

@@ -1,6 +1,10 @@
 const Anthropic = require('@anthropic-ai/sdk');
 const { getSecret } = require('./secretManager');
-const { buildEvaluatorSystemPrompt, buildFollowUpEvaluatorPrompt } = require('../prompts/evaluatorSystem');
+const {
+  buildEvaluatorSystemPrompt,
+  buildFollowUpEvaluatorPrompt,
+  buildUMEEvaluatorSection,
+} = require('../prompts/evaluatorSystem');
 
 let client = null;
 
@@ -25,8 +29,21 @@ function getClient() {
  * @returns {Promise<Object>} Validated scorecard document
  * @throws {Error} If Claude response fails JSON validation
  */
-async function scoreSession({ transcript, caseDoc, examActionsPerformed }) {
-  const systemPrompt = buildEvaluatorSystemPrompt(caseDoc);
+async function scoreSession({ transcript, caseDoc, examActionsPerformed, umeContext }) {
+  let systemPrompt = buildEvaluatorSystemPrompt(caseDoc);
+
+  // UME extensions — appended only when the case/scenario has an aiToolConfig
+  const aiToolConfig = caseDoc.aiToolConfig || umeContext?.aiToolConfig;
+  const umeType = caseDoc.umeType || caseDoc.type || umeContext?.umeType;
+  const rubric = caseDoc.umeRubric || caseDoc.rubric || umeContext?.rubric;
+  if (aiToolConfig && umeType) {
+    systemPrompt += buildUMEEvaluatorSection({
+      aiToolConfig,
+      aiToolConsults: umeContext?.aiToolConsults || [],
+      umeType,
+      rubric: rubric || {},
+    });
+  }
 
   const transcriptText = transcript
     .map((t) => `[Turn ${t.turn}] ${t.role.toUpperCase()}: ${t.text}`)

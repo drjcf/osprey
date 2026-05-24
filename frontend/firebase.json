@@ -1,13 +1,13 @@
 {
   "hosting": {
     "public": "dist",
-    "site":"ospreyai",
+    "site":"edai-medschool-osprey",
     "ignore": ["firebase.json", "**/.*", "**/node_modules/**"],
     "rewrites": [
       {
         "source": "/api/**",
         "run": {
-          "serviceId": "osprey-backend",
+          "serviceId": "edai-medschool-backend",
           "region": "us-central1"
         }
       },

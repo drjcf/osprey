@@ -28,7 +28,7 @@ router.post('/respond', async (req, res) => {
   let previousSession = null;
   if (mode === 'followup' && previousSessionId) {
     try {
-      const prevDoc = await admin.firestore().collection('sessions').doc(previousSessionId).get();
+      const prevDoc = await admin.firestore().collection('osprey_sessions').doc(previousSessionId).get();
       if (prevDoc.exists) {
         previousSession = prevDoc.data();
       }

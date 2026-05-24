@@ -99,7 +99,7 @@ async function uploadAsset({
     uploadedAt: admin.firestore.FieldValue.serverTimestamp(),
   };
 
-  await getDb().collection('assets').doc(assetId).set(assetDoc);
+  await getDb().collection('osprey_assets').doc(assetId).set(assetDoc);
 
   return assetDoc;
 }
@@ -108,7 +108,7 @@ async function uploadAsset({
  * Lists assets from Firestore with optional filters.
  */
 async function listAssets({ bodySystem, type, examType, tag } = {}) {
-  let query = getDb().collection('assets');
+  let query = getDb().collection('osprey_assets');
 
   if (bodySystem) query = query.where('bodySystem', '==', bodySystem);
   if (type) query = query.where('type', '==', type);
@@ -129,7 +129,7 @@ async function listAssets({ bodySystem, type, examType, tag } = {}) {
  * Gets a single asset by ID.
  */
 async function getAsset(assetId) {
-  const doc = await getDb().collection('assets').doc(assetId).get();
+  const doc = await getDb().collection('osprey_assets').doc(assetId).get();
   if (!doc.exists) {
     throw new Error(`Asset not found: ${assetId}`);
   }
@@ -140,7 +140,7 @@ async function getAsset(assetId) {
  * Deletes an asset from Storage and Firestore.
  */
 async function deleteAsset(assetId) {
-  const doc = await getDb().collection('assets').doc(assetId).get();
+  const doc = await getDb().collection('osprey_assets').doc(assetId).get();
   if (!doc.exists) {
     throw new Error(`Asset not found: ${assetId}`);
   }
@@ -155,7 +155,7 @@ async function deleteAsset(assetId) {
   }
 
   // Delete from Firestore
-  await getDb().collection('assets').doc(assetId).delete();
+  await getDb().collection('osprey_assets').doc(assetId).delete();
 }
 
 // ─── Helpers ──────────────────────────────────────────────

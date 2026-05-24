@@ -74,6 +74,12 @@ export default function CaseDevDashboard() {
             Asset Library
           </button>
           <button
+            onClick={() => navigate('/dev/scenarios')}
+            className="px-4 py-2 text-sm text-gray-300 hover:text-white border border-gray-600 hover:border-gray-400 rounded-lg transition-colors"
+          >
+            UME Scenarios
+          </button>
+          <button
             onClick={() => navigate('/dev/new')}
             className="px-4 py-2 text-sm bg-osprey-600 hover:bg-osprey-700 text-white font-medium rounded-lg transition-colors"
           >

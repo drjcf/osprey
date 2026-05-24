@@ -165,10 +165,10 @@ export async function sendUtterance({ sessionId, caseId, utterance, conversation
  * @param {Object} params
  * @returns {Promise<Object>} Scorecard document
  */
-export async function scoreSession({ sessionId, caseId, transcript, examActionsPerformed, mode, previousSessionId }) {
+export async function scoreSession({ sessionId, caseId, transcript, examActionsPerformed, mode, previousSessionId, aiToolConsults }) {
   const res = await apiFetch('/evaluator/score', {
     method: 'POST',
-    body: JSON.stringify({ sessionId, caseId, transcript, examActionsPerformed, mode, previousSessionId }),
+    body: JSON.stringify({ sessionId, caseId, transcript, examActionsPerformed, mode, previousSessionId, aiToolConsults }),
   });
   const data = await res.json();
   return data.scorecard;
