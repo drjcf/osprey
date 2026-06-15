@@ -38,3 +38,25 @@ firebase-debug.log
 npm-debug.log*
 yarn-error.log*
 *.tsbuildinfo
+
+# --- migration hardening ---
+node_modules/
+.next/
+.firebase/
+dist/
+build/
+.turbo/
+.gradle/
+*.tsbuildinfo
+.env
+.env.*
+!.env.example
+!.env.template
+*.pem
+*serviceAccount*.json
+serviceAccountKey.json
+*-key.json
+*ingest-key.json
+edaihub-*.json
+application_default_credentials.json
+
